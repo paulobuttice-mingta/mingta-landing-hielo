@@ -1,0 +1,261 @@
+/* ============================================================
+   MINGTA — Colors & Type
+   ============================================================
+   Source of truth:
+   - User-provided brand directives (priority)
+   - Figma reconstruction of mingta.com.ar landing page
+   - "logo mingta basico .pdf" vector colors
+   ============================================================ */
+
+/* -------------------- TYPOGRAPHY -------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;500;600&display=swap');
+
+/* Poppins Bold — official brand font file (uploaded by Mingta).
+   Other Poppins weights + Playfair Display + Pacifico still come from Google Fonts
+   until the user uploads more cuts. Local @font-face is declared first so the
+   browser prefers it for weight 700. */
+@font-face {
+  font-family: 'Poppins';
+  src: url('./fonts/POPPINS-REGULAR.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./fonts/POPPINS-BOLD.TTF') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ============================================================
+     COLOR — base palette
+     ============================================================ */
+
+  /* Primary brand */
+  --mt-orange:           #E85112;   /* Retro Orange — primary, brand signature */
+  --mt-orange-light:     #FF976E;   /* gradient end — soft tangerine */
+  --mt-orange-deep:      #C7430C;   /* hover / pressed darker */
+
+  /* Greens (accent / disruptive) */
+  --mt-green-dark:       #0D4F2B;
+  --mt-green-light:      #A6D053;
+
+  /* Neutrals — based on K (black) percentages from manual */
+  --mt-black:            #000000;
+  --mt-gray-90:          #1A1A1A;   /* 90% K */
+  --mt-gray-70:          #4D4D4D;   /* 70% K — primary text */
+  --mt-gray-50:          #808080;
+  --mt-gray-40:          #999999;
+  --mt-gray-20:          #CCCCCC;   /* 20% K — secondary surface */
+  --mt-gray-10:          #E6E6E6;
+  --mt-gray-05:          #F5F5F5;
+  --mt-white:            #FFFFFF;
+
+  /* Brand-specific text grays observed in figma (minor variants of #4D4D4D) */
+  --mt-text-figma:       #616160;   /* Figma actual usage */
+
+  /* Logo dark (from logo.pdf vector) */
+  --mt-logo-dark:        #42454A;
+
+  /* ============================================================
+     COLOR — semantic
+     ============================================================ */
+
+  /* Surfaces */
+  --bg:                  var(--mt-white);
+  --bg-alt:              var(--mt-gray-05);
+  --bg-muted:            var(--mt-gray-20);
+  --bg-dark:             var(--mt-gray-70);
+  --bg-darkest:          #1F1F1F;
+
+  /* Foreground */
+  --fg:                  var(--mt-gray-70);    /* default body text */
+  --fg-strong:           var(--mt-gray-90);
+  --fg-muted:            var(--mt-gray-40);
+  --fg-on-dark:          var(--mt-white);
+  --fg-on-orange:        var(--mt-white);
+  --fg-on-green:         var(--mt-white);
+
+  /* Brand */
+  --accent:              var(--mt-orange);
+  --accent-hover:        var(--mt-orange-deep);
+  --accent-soft:         #FFE3D6;
+  --highlight:           var(--mt-orange);     /* color for **bold** highlighted words inside paragraphs */
+
+  /* Border */
+  --border:              var(--mt-gray-20);
+  --border-subtle:       var(--mt-gray-10);
+  --border-on-dark:      rgba(255,255,255,0.18);
+
+  /* ============================================================
+     GRADIENTS — brand signature
+     left-to-right, used on backgrounds, buttons, highlight pills
+     ============================================================ */
+  --grad-orange:         linear-gradient(to right, #E85112 0%, #FF976E 100%);
+  --grad-orange-soft:    linear-gradient(to right, rgba(232,81,18,1) 0%, rgba(255,151,110,1) 100%);
+  --grad-green:          linear-gradient(to right, #0D4F2B 0%, #A6D053 100%);
+  --grad-gray:           linear-gradient(to right, #4D4D4D 0%, #CCCCCC 100%);
+  --grad-overlay-dark:   linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.55) 100%);
+
+  /* ============================================================
+     TYPOGRAPHY
+     ============================================================
+     - Playfair Display Medium — titles, subtitles, buttons
+     - Poppins Regular — body / paragraphs
+     - Poppins Bold + --mt-orange — highlighted relevant words
+       inside paragraphs (signature reading rule)
+     - Pacifico — occasional accent / handwritten labels
+     ============================================================ */
+  --font-display:        'Playfair Display', 'DM Serif Display', Georgia, serif;
+  --font-sans:           'Poppins', 'Inter', -apple-system, system-ui, sans-serif;
+
+  /* Sizes — desktop scale, derived from figma */
+  --text-xs:             0.75rem;     /* 12 */
+  --text-sm:             0.875rem;    /* 14 */
+  --text-base:           1rem;        /* 16 */
+  --text-lg:             1.125rem;    /* 18 */
+  --text-xl:             1.25rem;     /* 20 */
+  --text-2xl:            1.375rem;    /* 22 */
+  --text-3xl:            1.625rem;    /* 26 */
+  --text-4xl:            1.75rem;     /* 28  – section subtitle */
+  --text-5xl:            2rem;        /* 32  – section H2 */
+  --text-6xl:            2.625rem;    /* 42  – display H1 */
+  --text-7xl:            3rem;        /* 48  – hero subtitle */
+  --text-8xl:            3.75rem;     /* 60 */
+
+  /* Tracking — figma uses tight negative letter-spacing on big type */
+  --tracking-tight:     -0.05em;
+  --tracking-tighter:   -0.06em;
+  --tracking-normal:     0;
+
+  /* Line heights */
+  --leading-tight:       1.0;
+  --leading-snug:        1.2;
+  --leading-normal:      1.4;
+  --leading-relaxed:     1.6;
+
+  /* Weights */
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-semibold:600;
+  --w-bold:    700;
+
+  /* ============================================================
+     RADIUS — "Marcos deben ser redondeados"
+     ============================================================ */
+  --radius-sm:           8px;
+  --radius:              14px;       /* default — observed in figma cards */
+  --radius-md:           15px;
+  --radius-lg:           20px;       /* large cards / image frames */
+  --radius-xl:           28px;
+  --radius-pill:         9999px;
+
+  /* ============================================================
+     SHADOW
+     ============================================================ */
+  --shadow-card:         0 2px 22px 0 rgba(0,0,0,0.22);     /* signature card shadow from figma */
+  --shadow-soft:         0 1px 3px 0 rgba(0,0,0,0.20);
+  --shadow-sm:           0 1px 2px 0 rgba(0,0,0,0.10);
+  --shadow-lg:           0 12px 36px 0 rgba(0,0,0,0.20);
+  --shadow-orange:       0 8px 24px -6px rgba(232,81,18,0.45);
+
+  /* ============================================================
+     SPACING — 8px base
+     ============================================================ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10:40px;
+  --space-12:48px;
+  --space-16:64px;
+  --space-20:80px;
+  --space-24:96px;
+
+  /* ============================================================
+     LAYOUT
+     ============================================================ */
+  --container-max:       1200px;
+  --container-pad:       24px;
+
+  /* Easing */
+  --ease-out:            cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-fast:       150ms;
+  --duration:            220ms;
+  --duration-slow:       420ms;
+}
+
+/* ============================================================
+   BASE / RESET — minimal, opt-in
+   ============================================================ */
+.mt {
+  font-family: var(--font-sans);
+  font-weight: var(--w-regular);
+  color: var(--fg);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.mt h1, .mt .h1,
+.mt h2, .mt .h2,
+.mt h3, .mt .h3,
+.mt h4, .mt .h4 {
+  font-family: var(--font-display);
+  font-weight: var(--w-medium);
+  color: var(--fg);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  margin: 0;
+}
+
+.mt h1, .mt .h1 { font-size: var(--text-6xl); letter-spacing: var(--tracking-tighter); }
+.mt h2, .mt .h2 { font-size: var(--text-5xl); }
+.mt h3, .mt .h3 { font-size: var(--text-4xl); }
+.mt h4, .mt .h4 { font-size: var(--text-2xl); }
+
+.mt p, .mt .p {
+  font-family: var(--font-sans);
+  font-weight: var(--w-regular);
+  color: var(--fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* The signature highlight rule — bold + brand orange in paragraphs.
+   Use as <strong> or .mt-hi inside a regular paragraph. */
+.mt p strong,
+.mt .p strong,
+.mt-hi {
+  font-weight: var(--w-bold);
+  color: var(--highlight);
+}
+
+/* On dark backgrounds, both Regular and Bold are white — the orange highlight
+   is reserved for light surfaces. */
+.mt .on-dark p strong,
+.mt.on-dark p strong,
+.mt .on-dark .mt-hi,
+.mt.on-dark .mt-hi { color: var(--fg-on-dark); }
+.mt .on-dark,
+.mt.on-dark { color: var(--fg-on-dark); }
+.mt .on-dark p,
+.mt.on-dark p { color: var(--fg-on-dark); }
+.mt .on-dark h1, .mt .on-dark h2, .mt .on-dark h3, .mt .on-dark h4,
+.mt.on-dark h1, .mt.on-dark h2, .mt.on-dark h3, .mt.on-dark h4 { color: var(--fg-on-dark); }
+
+/* Button label — Playfair Medium per brand */
+.mt-btn-label {
+  font-family: var(--font-display);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-tight);
+}

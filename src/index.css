@@ -1,0 +1,14 @@
+/* Minimal reset — all design tokens come from colors_and_type.css */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+}
