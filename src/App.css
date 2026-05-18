@@ -4,7 +4,7 @@
 
 /* Top urgency banner */
 .top-banner {
-  background: var(--mt-orange);
+  background: linear-gradient(to right, #0008A6, #498CDE);
   color: var(--mt-white);
   text-align: center;
   padding: var(--space-2) var(--container-pad);
@@ -17,6 +17,25 @@
   top: 0;
   z-index: 100;
   box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.top-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: shine 4s infinite;
+}
+
+@keyframes shine {
+  0% { left: -150%; }
+  20% { left: 200%; }
+  100% { left: 200%; }
 }
 .banner-bullet {
   margin: 0 var(--space-2);
@@ -29,6 +48,19 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(to right, #0008A6, #498CDE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-blue-solid {
+  color: #498CDE;
+  -webkit-text-fill-color: #498CDE;
 }
 
 .hero-section {
@@ -78,7 +110,7 @@
 
 .urgency-badge {
   display: inline-block;
-  background: var(--grad-orange);
+  background: linear-gradient(to right, #0008A6, #498CDE);
   color: var(--mt-white);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
@@ -236,7 +268,7 @@
 .icon-disc {
   width: 64px;
   height: 64px;
-  background: var(--mt-orange);
+  background: #0008A6;
   border-radius: 50%;
   display: flex;
   align-items: center;
